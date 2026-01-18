@@ -135,6 +135,13 @@ def main():
     
     # Set seed for reproducibility
     set_seed(args.seed)
+
+    # Autoriser SDPA/FlashAttention quand dispo (global flags)
+    if torch.cuda.is_available():
+        torch.backends.cuda.enable_flash_sdp(True)
+        torch.backends.cuda.enable_mem_efficient_sdp(True)
+        torch.backends.cuda.enable_math_sdp(True)  # garde un fallback sûr
+
     
     print("=" * 60)
     print("CHESS CHALLENGE - TRAINING")
